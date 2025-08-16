@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dúvidas Frequentes - Meu Delivery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+      background: #fafafa;
+    }
+    h1 {
+      text-align: center;
+      color: #f40505;
+    }
+    .faq {
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+    .faq button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq button:hover {
+      color: #f40505;
+    }
+    .faq .resposta {
+      display: none;
+      padding: 10px 0;
+      font-size: 14px;
+      color: #555;
+    }
+    .arrow {
+      transition: transform 0.3s ease;
+    }
+    .active .arrow {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body>
+  <h1> Dúvidas Frequentes</h1>
+
+
+  <div class="faq">
+    <button>
+      Qual é o horário de funcionamento? 
+      <span class="arrow">▼</span>
+    </button>
+    <div class="resposta">Atendemos em horário regular pelo WhatsApp, de segunda a sexta-feira, das 16h às 21h30, 
+        e aos sábados e domingos, das 18h às 21h30. 
+        Sujeito a alterações sem aviso prévio. Recomendamos verificar o horário vigente da semana em nosso WhatsApp.
+    </div>
+  </div>
+
+  
+  <div class="faq">
+    <button>
+      Vocês fazem entrega em toda a cidade? 
+      <span class="arrow">▼</span>
+    </button>
+    <div class="resposta">Não. Consulte se entregamos no seu endereço e o frete através deste link: 
+        <a href="https://calculadora-de-frete.vercel.app" target="_blank">
+            Clique aqui
+        </a>
+        </div>
+  </div>
+
+
+  <div class="faq">
+    <button>
+      Posso fazer encomenda para festa? 
+      <span class="arrow">▼</span>
+    </button>
+    <div class="resposta">Sim! Aceitamos encomenda para festa com no mínimo 2 dias de antecedência.</div>
+  </div>
+
+
+  <script>
+    const faqs = document.querySelectorAll(".faq button");
+    faqs.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const parent = btn.parentElement;
+        parent.classList.toggle("active");
+        const resposta = parent.querySelector(".resposta");
+        resposta.style.display = resposta.style.display === "block" ? "none" : "block";
+      });
+    });
+  </script>
+</body>
+</html>
